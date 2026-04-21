@@ -1,0 +1,119 @@
+#--------------------------------------------------------------
+# Example Terraform Variables
+#
+# Copy this file to terraform.tfvars and customize the values
+# for your environment.
+#--------------------------------------------------------------
+
+#--------------------------------------------------------------
+# General Configuration
+#--------------------------------------------------------------
+
+project_name = "myapp"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+#--------------------------------------------------------------
+# VPC Configuration
+#--------------------------------------------------------------
+
+vpc_cidr = "10.100.0.0/16"
+
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b",
+  "us-east-1c"
+]
+
+public_subnet_cidrs = [
+  "10.100.1.0/24",
+  "10.100.2.0/24",
+  "10.100.3.0/24"
+]
+
+private_subnet_cidrs = [
+  "10.100.64.0/24",
+  "10.100.65.0/24",
+  "10.100.66.0/24"
+]
+
+firewall_subnet_cidrs = [
+  "10.100.200.0/28",
+  "10.100.200.16/28",
+  "10.100.200.32/28"
+]
+
+#--------------------------------------------------------------
+# Network Firewall Configuration
+#--------------------------------------------------------------
+
+enable_firewall = true
+
+# WARNING: Set this to true only after verifying your rules
+# are working correctly. When true, unmatched traffic is DROPPED.
+enable_strict_mode = false
+
+# Enable deletion protection in production
+delete_protection = false
+
+# Logging
+firewall_logging_enabled = true
+log_retention_days       = 14
+
+#--------------------------------------------------------------
+# Egress Domain Allowlist
+#
+# Add domains your applications need to access.
+# Use wildcards like ".example.com" to match subdomains.
+#--------------------------------------------------------------
+
+allowed_domains = [
+  # AWS Services (required for most AWS operations)
+  ".amazonaws.com",
+  ".aws.amazon.com",
+
+  # Package Managers
+  "pypi.org",
+  "files.pythonhosted.org",
+  "registry.npmjs.org",
+  "repo1.maven.org",
+  "rubygems.org",
+
+  # Container Registries
+  "auth.docker.io",
+  "registry-1.docker.io",
+  "production.cloudflare.docker.com",
+  "ghcr.io",
+
+  # Linux Package Updates
+  ".ubuntu.com",
+  ".debian.org",
+  "dl.fedoraproject.org",
+
+  # Development Tools
+  ".github.com",
+  ".githubusercontent.com",
+  "api.github.com",
+  ".gitlab.com",
+
+  # Monitoring & Observability (add what you use)
+  # ".datadoghq.com",
+  # ".newrelic.com",
+  # "api.honeycomb.io",
+
+  # Add your application-specific domains below:
+  # ".your-api.com",
+  # "api.stripe.com",
+  # "api.twilio.com",
+]
+
+#--------------------------------------------------------------
+# Tags
+#--------------------------------------------------------------
+
+tags = {
+  ManagedBy   = "Terraform"
+  Project     = "aws-network-firewall-demo"
+  Environment = "dev"
+  Owner       = "your-team"
+}
